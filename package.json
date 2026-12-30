@@ -57,5 +57,8 @@
   "engines": {
     "node": ">=12"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "optionalDependencies": {
+    "longmemory": "^2.1.6"
+  }
 }
