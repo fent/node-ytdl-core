@@ -216,6 +216,27 @@ While you wait for the pull reques to merge, you can point to its branch in your
   "ytdl-core-discord": "amishshah/ytdl-core-discord#dependabot/npm_and_yarn/ytdl-core-2.0.1"
 ```
 
+## Optional LongMemory Provider
+
+An optional, opt-in memory provider is available through `lib/longmemory.js`. It requires Node.js >= 20 and the official `longmemory` npm package (installed as an optional dependency, version `^2.1.6`). If optional dependencies were skipped, install it explicitly:
+
+```bash
+npm install longmemory@^2.1.6
+```
+
+The provider loads `longmemory` lazily only when used, so the default ytdl-core path is unchanged:
+
+```js
+const { createProvider } = require('ytdl-core/lib/longmemory');
+
+const memory = createProvider();
+await memory.ingest({ user_id: 'alice', text: 'I prefer TypeScript' });
+const result = await memory.recall({ text: 'What language?', mode: 'strict' });
+await memory.close();
+```
+
+Pass verified `createMemory` options such as `{ store: 'sqlite', db_path: './longmemory.db', tenant_id: 'acme', user_id: 'alice' }` to `createProvider()` for persistent storage.
+
 ## Update Checks
 
 The issue of using an outdated version of ytdl-core became so prevalent, that ytdl-core now checks for updates at run time, and every 12 hours. If it finds an update, it will print a warning to the console advising you to update. Due to the nature of this library, it is important to always use the latest version as YouTube continues to update.
